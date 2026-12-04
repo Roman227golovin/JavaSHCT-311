@@ -1,7 +1,9 @@
 package analyzer.http.report;
 
+import analyzer.core.strategy.StrategyComponent;
 import analyzer.http.analysis.HttpAnalysisResult;
 
+@StrategyComponent("report:detailed")
 public final class DetailedHttpReportBuilder extends StandardHttpReportBuilder {
     @Override protected String title() { return "ПОДРОБНЫЙ ОТЧЁТ ПО HTTP-ЛОГАМ"; }
 

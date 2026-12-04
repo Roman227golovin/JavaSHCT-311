@@ -7,6 +7,9 @@ import analyzer.core.pipeline.PipelineResult;
 import analyzer.core.report.ReportBuilder;
 import analyzer.core.storage.JavaReportStorage;
 import analyzer.core.storage.SavedReport;
+import analyzer.core.strategy.StrategyComponent;
+import analyzer.core.strategy.StrategyRegistry;
+import analyzer.core.strategy.StrategyScanner;
 import analyzer.http.analysis.BasicHttpAnalyzer;
 import analyzer.http.analysis.HttpAnalysisResult;
 import analyzer.http.analysis.PerformanceHttpAnalyzer;
@@ -39,16 +42,21 @@ public final class ApplicationFacade {
             throw new IllegalArgumentException("Пока доступен только --analyzer http; неизвестный: " + options.analyzer());
         }
 
-        Analyzer<HTTPRecord, HttpAnalysisResult> analyzer = switch (options.analysis()) {
-            case "basic" -> new BasicHttpAnalyzer();
-            case "performance" -> new PerformanceHttpAnalyzer();
-            default -> throw new IllegalArgumentException("Неизвестный --analysis: " + options.analysis());
-        };
-        ReportBuilder<HttpAnalysisResult> reportBuilder = switch (options.reportFormat()) {
-            case "standard" -> new StandardHttpReportBuilder();
-            case "detailed" -> new DetailedHttpReportBuilder();
-            default -> throw new IllegalArgumentException("Неизвестный --report-format: " + options.reportFormat());
-        };
+        StrategyRegistry registry = new StrategyRegistry();
+        StrategyScanner scanner = new StrategyScanner();
+        scanner.scan("analyser.http", registry);
+
+        @SuppressWarnings("unchecked")
+        Analyzer<HTTPRecord, HttpAnalysisResult> analyzer =
+                (Analyzer<HTTPRecord, HttpAnalysisResult>)registry.create(
+                        "analysis:" + options.analysis(), Analyzer.class
+        );
+
+        @SuppressWarnings("unchecked")
+        ReportBuilder<HttpAnalysisResult> reportBuilder =
+                (ReportBuilder<HttpAnalysisResult>)registry.create(
+                        "report:" + options.reportFormat(), ReportBuilder.class
+        );
 
         AnalysisPipeline<HTTPRecord, HttpAnalysisResult> pipeline = new AnalysisPipeline<>(
                 new HTTPParser(), analyzer, reportBuilder,

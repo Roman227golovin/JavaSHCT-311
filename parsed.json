@@ -1,0 +1,16 @@
+{
+  "variant": "HTTP-логи сервера",
+  "totalLines": 6,
+  "validLines": 6,
+  "invalidLines": 0,
+  "records": [
+    {"dateTime": "2026-05-22T10:15:30", "method": "GET", "endpoint": "/api/users", "status": 200, "responseTime": 124},
+    {"dateTime": "2026-05-22T10:15:31", "method": "POST", "endpoint": "/api/orders", "status": 201, "responseTime": 342},
+    {"dateTime": "2026-05-22T10:15:32", "method": "GET", "endpoint": "/api/users/15", "status": 404, "responseTime": 87},
+    {"dateTime": "2026-05-22T10:15:33", "method": "DELETE", "endpoint": "/api/orders/7", "status": 500, "responseTime": 560},
+    {"dateTime": "2026-05-22T10:15:34", "method": "PATCH", "endpoint": "/api/users/15", "status": 200, "responseTime": 146},
+    {"dateTime": "2026-05-22T10:15:35", "method": "PUT", "endpoint": "/api/products/3", "status": 204, "responseTime": 190}
+  ],
+  "invalidRecords": [
+  ]
+}

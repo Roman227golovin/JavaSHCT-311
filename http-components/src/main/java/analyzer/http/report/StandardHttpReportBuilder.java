@@ -2,6 +2,7 @@ package analyzer.http.report;
 
 import analyzer.core.model.InvalidLine;
 import analyzer.core.report.ReportBuilder;
+import analyzer.core.strategy.StrategyComponent;
 import analyzer.http.analysis.HttpAnalysisResult;
 import analyzer.http.model.HTTPRecord;
 import analyzer.http.model.HTTPResponse;
@@ -9,6 +10,7 @@ import analyzer.http.model.HTTPResponse;
 import java.util.Locale;
 import java.util.Map;
 
+@StrategyComponent("report:standard")
 public class StandardHttpReportBuilder implements ReportBuilder<HttpAnalysisResult> {
     protected String title() { return "ОТЧЁТ ПО HTTP-ЛОГАМ"; }
     protected void appendExtra(StringBuilder out, HttpAnalysisResult result) { /* standard format */ }

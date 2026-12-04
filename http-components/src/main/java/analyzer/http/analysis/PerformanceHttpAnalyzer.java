@@ -1,9 +1,10 @@
 package analyzer.http.analysis;
 
+import analyzer.core.strategy.StrategyComponent;
 import analyzer.http.model.HTTPRecord;
 import java.util.List;
 
-
+@StrategyComponent("analysis:performance")
 public final class PerformanceHttpAnalyzer extends AbstractHttpAnalyzer {
     @Override protected String mode() { return "performance"; }
 

@@ -34,8 +34,7 @@ public abstract class AbstractHttpAnalyzer implements Analyzer<HTTPRecord, HttpA
         Map<String, Integer> endpoints = endpoint.getEndpointCounts();
 
         Map<String, Integer> sortedEndpoints = new LinkedHashMap<>();
-        endpoints.entrySet().stream()
-                .sorted(Map.Entry.<String, Integer>comparingByValue().reversed()
+        endpoints.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()
                         .thenComparing(Map.Entry.comparingByKey()))
                 .forEach(e -> sortedEndpoints.put(e.getKey(), e.getValue()));
 
